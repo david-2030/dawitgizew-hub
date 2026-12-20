@@ -123,19 +123,22 @@
     .card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 0.6rem; }
     .card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.95rem; }
     .card li { margin-bottom: 0.35rem; }
+    .proof-item { margin-bottom: 0.65rem; }
     .proof-main {
       width: 100%;
       border-radius: 10px;
-      margin-bottom: 0.65rem;
       border: 1px solid rgba(148, 163, 184, 0.2);
       background: #0f172a;
+      display: block;
     }
     .thumbs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
       margin-bottom: 0.85rem;
     }
+    .thumb-item { display: flex; flex-direction: column; gap: 0.28rem; }
+    .thumb-item a { display: block; text-decoration: none; }
     .thumbs img {
       width: 100%;
       height: 78px;
@@ -143,6 +146,12 @@
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.2);
       background: #0f172a;
+      display: block;
+    }
+    .thumb-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
     }
     .cta-box {
       margin-top: 1.8rem;
@@ -197,14 +206,33 @@
     <h2 class="section-title">Featured Case Studies &amp; Live Proof</h2>
     <section class="grid">
       <div class="card">
-        <img class="proof-main" src="./assets/breakeven/Cover%20Letter.PNG" alt="Break-Even & Pricing Calculator Cover Sheet" />
+        <div class="proof-item">
+          <img class="proof-main" src="./assets/breakeven/Cover%20Letter.PNG" alt="Break-Even & Pricing Calculator Cover Sheet" />
+          <div class="thumb-caption">Cover Sheet &amp; KPI Summary</div>
+        </div>
         <div class="thumbs">
-          <a href="./assets/breakeven/Inputs%20&amp;%20Outputs.PNG" target="_blank" rel="noopener">
-            <img src="./assets/breakeven/Inputs%20&amp;%20Outputs.PNG" alt="Break-Even Inputs & Outputs" />
-          </a>
-          <a href="./assets/breakeven/Sensitivity%20Analysis.PNG" target="_blank" rel="noopener">
-            <img src="./assets/breakeven/Sensitivity%20Analysis.PNG" alt="Break-Even Sensitivity Analysis" />
-          </a>
+          <div class="thumb-item">
+            <a href="./assets/breakeven/Inputs%20&amp;%20Outputs.PNG" target="_blank" rel="noopener">
+              <img src="./assets/breakeven/Inputs%20&amp;%20Outputs.PNG" alt="Break-Even Inputs & Outputs" />
+            </a>
+            <span class="thumb-caption">Inputs &amp; Outputs</span>
+          </div>
+          <div class="thumb-item">
+            <a href="./assets/breakeven/Sensitivity%20Analysis.PNG" target="_blank" rel="noopener">
+              <img src="./assets/breakeven/Sensitivity%20Analysis.PNG" alt="Break-Even Sensitivity Analysis" />
+            </a>
+            <span class="thumb-caption">Sensitivity Matrix</span>
+          </div>
         </div>
         <h3>Financial Model &amp; Break-Even Calculator</h3>
-        <p>Automated Excel pricing model featuring live KPI cards, Revenue
+        <p>Automated Excel pricing model featuring live KPI cards, Revenue vs. Total Cost chart, and two-variable sensitivity analysis.</p>
+        <ul>
+          <li>Break-even volume, revenue &amp; target price modeling</li>
+          <li>Click thumbnails to inspect Inputs &amp; Sensitivity views</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="proof-item">
+          <img class="proof-main" src="./assets/automation/make-workflow.png" alt="Make.com Multi-Platform Gemini Automation Scenario" />
+          <div class="thumb-caption">Make.com Workflow (
