@@ -1,398 +1,121 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dawit Gizew | Interactive Portfolio & Systems Hub</title>
-    <style>
-        :root {
-            --bg-dark: #090d16;
-            --panel-bg: #111827;
-            --card-bg: #1f2937;
-            --border: #374151;
-            --text-light: #f3f4f6;
-            --text-muted: #9ca3af;
-            --primary: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.4);
-            --success: #10b981;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
-        }
-        .hero-header {
-            background: linear-gradient(180deg, #111827 0%, #090d16 100%);
-            border-bottom: 1px solid var(--border);
-            padding: 40px 20px 30px;
-            text-align: center;
-        }
-        .avatar-wrapper {
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 15px;
-            border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, var(--primary), var(--success));
-            box-shadow: 0 0 25px var(--primary-glow);
-        }
-        .avatar-wrapper img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background-color: var(--panel-bg);
-            display: block;
-        }
-        .hero-header h1 {
-            font-size: 30px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .hero-role {
-            color: var(--primary);
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .hero-meta {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-        .nav-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            max-width: 900px;
-            margin: -22px auto 30px;
-            padding: 0 15px;
-            position: relative;
-            z-index: 10;
-        }
-        .tab-btn {
-            background: var(--panel-bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-            padding: 12px 22px;
-            border-radius: 30px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .tab-btn:hover {
-            color: var(--text-light);
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-        .tab-btn.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            box-shadow: 0 4px 20px var(--primary-glow);
-        }
-        .dashboard-container {
-            max-width: 1000px;
-            margin: 0 auto 50px;
-            padding: 0 20px;
-        }
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.35s ease;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .panel-card {
-            background: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-        .panel-card h3 {
-            color: var(--primary);
-            margin-bottom: 12px;
-            font-size: 18px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-        }
-        .project-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.2s;
-        }
-        .project-box:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-        }
-        .media-placeholder {
-            width: 100%;
-            height: 200px;
-            background: #0f172a;
-            position: relative;
-            overflow: hidden;
-        }
-        .media-placeholder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .project-info {
-            padding: 20px;
-        }
-        .project-info h4 {
-            font-size: 18px;
-            margin-bottom: 8px;
-            color: #ffffff;
-        }
-        .project-info p {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
-        .tag-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-        .tag {
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-        .action-link {
-            display: inline-block;
-            background: var(--success);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-        .skill-pill {
-            display: inline-block;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            margin: 4px;
-        }
-        .contact-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 15px;
-        }
-        .contact-btn {
-            background: var(--card-bg);
-            color: var(--text-light);
-            border: 1px solid var(--border);
-            padding: 10px 18px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        .contact-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: var(--text-muted);
-            font-size: 13px;
-            border-top: 1px solid var(--border);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawit Gizew Alemu | Data Analyst & Automation</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      padding: 2.5rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    h1 { font-size: 2.1rem; margin-bottom: 0.5rem; }
+    p.sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.25rem; }
+    .links a {
+      display: inline-block;
+      margin-right: 0.75rem;
+      margin-top: 0.25rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .links a.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--accent); }
+    .card ul { padding-left: 1.1rem; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+  </style>
 </head>
 <body>
-
-    <header class="hero-header">
-        <div class="avatar-wrapper">
-            <!-- Your Actual Profile Photo Link -->
-            <img src="https://i.postimg.cc/yWr6Kq3d/profile.jpg" alt="Dawit Gizew">
-        </div>
-        <h1>Dawit Gizew</h1>
-        <div class="hero-role">IT Administrator | Automation Specialist & Data Analyst</div>
-        <div class="hero-meta">📍 Addis Ababa, Ethiopia • BSc in Computer Science</div>
+  <div class="container">
+    <header>
+      <div class="badge">Addis Ababa, Ethiopia</div>
+      <h1>Dawit Gizew Alemu</h1>
+      <p class="sub">
+        Computer Science Graduate • IT Professional • Data Analyst &amp; Operations Automation Specialist
+      </p>
+      <div class="links">
+        <a href="https://github.com/david-2030" target="_blank">GitHub</a>
+        <a class="secondary" href="https://www.linkedin.com/in/dawit-gizew-b97b72347" target="_blank">LinkedIn</a>
+        <a class="secondary" href="https://t.me/DawitGizew" target="_blank">Telegram</a>
+        <a class="secondary" href="mailto:dawitgizaw137@gmail.com">Email</a>
+      </div>
     </header>
 
-    <nav class="nav-tabs">
-        <button class="tab-btn active" onclick="openTab(event, 'automation')">⚙️ Automation Dashboard</button>
-        <button class="tab-btn" onclick="openTab(event, 'data')">📊 Data Analytics Dashboard</button>
-        <button class="tab-btn" onclick="openTab(event, 'about')">👤 Personal Info & Skills</button>
-        <button class="tab-btn" onclick="openTab(event, 'future')">🚀 Future Track (Expandable)</button>
-    </nav>
-
-    <main class="dashboard-container">
-
-        <!-- TAB 1: AUTOMATION DASHBOARD -->
-        <div id="automation" class="tab-content active">
-            <div class="grid-2">
-                <div class="project-box">
-                    <div class="media-placeholder">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="Fleet Automation">
-                    </div>
-                    <div class="project-info">
-                        <h4>Automated Fleet Compliance & Telegram Alert Bot</h4>
-                        <p>Built an automated tracking workflow integrating Google Sheets, Google Apps Script, and Telegram Bot API to monitor vehicle insurance and inspection expirations with instant group alerts.</p>
-                        <div class="tag-row">
-                            <span class="tag">Google Apps Script</span>
-                            <span class="tag">Telegram Bot API</span>
-                            <span class="tag">AppSheet</span>
-                        </div>
-                        <a href="#" class="action-link" target="_blank">▶ Watch System Demo</a>
-                    </div>
-                </div>
-
-                <div class="project-box">
-                    <div class="media-placeholder">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="HR Portal">
-                    </div>
-                    <div class="project-info">
-                        <h4>Automated Recruitment & CV Intake Workflow</h4>
-                        <p>Designed a bilingual (English/Amharic) digital intake portal connected to automated spreadsheet databases, eliminating manual paperwork and streamlining candidate filtering.</p>
-                        <div class="tag-row">
-                            <span class="tag">Workflow Automation</span>
-                            <span class="tag">Google Sheets DB</span>
-                            <span class="tag">Process Optimization</span>
-                        </div>
-                        <a href="#" class="action-link" target="_blank">🔍 View Workflow Architecture</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 2: DATA ANALYTICS DASHBOARD -->
-        <div id="data" class="tab-content">
-            <div class="grid-2">
-                <div class="project-box">
-                    <div class="media-placeholder">
-                        <img src="https://images.unsplash.com/photo-1542744094-3a31243364d0?w=600" alt="Pricing Model">
-                    </div>
-                    <div class="project-info">
-                        <h4>Financial Model & Dynamic Break-Even Calculator</h4>
-                        <p>Engineered a dynamic financial analysis and pricing dashboard in Excel to clean raw cost data, calculate profit margins, and visualize break-even thresholds for business decision-making.</p>
-                        <div class="tag-row">
-                            <span class="tag">Microsoft Excel</span>
-                            <span class="tag">Financial Modeling</span>
-                            <span class="tag">Data Visualization</span>
-                        </div>
-                        <a href="#" class="action-link" target="_blank">📊 View Full Dashboard</a>
-                    </div>
-                </div>
-
-                <div class="project-box">
-                    <div class="media-placeholder">
-                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600" alt="Fleet Audit">
-                    </div>
-                    <div class="project-info">
-                        <h4>Fleet Haulage & Duplicate Trip Anomaly Tracker</h4>
-                        <p>Created an analytical audit template to monitor dump truck material haulage logs, automatically flagging duplicate entries and optimizing multi-site logistics efficiency.</p>
-                        <div class="tag-row">
-                            <span class="tag">Data Cleaning</span>
-                            <span class="tag">Anomaly Detection</span>
-                            <span class="tag">GPS Fleet Analytics</span>
-                        </div>
-                        <a href="#" class="action-link" target="_blank">📈 View Case Study</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 3: PERSONAL INFO & SKILLS -->
-        <div id="about" class="tab-content">
-            <div class="grid-2">
-                <div class="panel-card">
-                    <h3>👨‍💻 About Me & Background</h3>
-                    <p style="margin-bottom: 12px;">I am a Computer Science graduate specializing in IT Administration, Workflow Automation, and Data Analysis. I help organizations replace slow, error-prone manual tasks with smart, automated digital systems and clear analytical dashboards.</p>
-                    <p><strong>Education:</strong> BSc in Computer Science</p>
-                    <p><strong>Specialization:</strong> Data Analytics (ALX Africa)</p>
-                    <div class="contact-bar">
-                        <a href="mailto:dawitgizew137@gmail.com" class="contact-btn">✉️ Email Me</a>
-                        <a href="https://linkedin.com/in/dawit-gizew-b97b72347" target="_blank" class="contact-btn">🔗 LinkedIn</a>
-                        <a href="tel:+251928533389" class="contact-btn">📞 +251-928533389</a>
-                    </div>
-                </div>
-
-                <div class="panel-card">
-                    <h3>🛠️ Technical Toolkit</h3>
-                    <div style="margin-top: 10px;">
-                        <span class="skill-pill">Google Apps Script</span>
-                        <span class="skill-pill">AppSheet No-Code Apps</span>
-                        <span class="skill-pill">Telegram Bot Automation</span>
-                        <span class="skill-pill">Microsoft Excel (Advanced)</span>
-                        <span class="skill-pill">Google Sheets Databases</span>
-                        <span class="skill-pill">Power BI Dashboards</span>
-                        <span class="skill-pill">Data Cleaning & ETL</span>
-                        <span class="skill-pill">GPS Fleet Systems</span>
-                        <span class="skill-pill">IT Support & Networking</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 4: FUTURE TRACK -->
-        <div id="future" class="tab-content">
-            <div class="panel-card" style="text-align: center; padding: 40px 20px;">
-                <h3>🚀 Continuous Learning & Upcoming Solutions</h3>
-                <p style="max-width: 600px; margin: 10px auto 20px; color: var(--text-muted);">
-                    This space is dedicated to upcoming certifications, AI integrations, and new technical projects. As I master new technologies, live demos and case studies will be published right here.
-                </p>
-                <span class="tag" style="font-size: 14px; padding: 8px 16px;">Next Up: Advanced BI & AI Workflow Integrations</span>
-            </div>
-        </div>
-
-    </main>
+    <section class="grid">
+      <div class="card">
+        <h2>Dashboards &amp; BI</h2>
+        <ul>
+          <li>Fleet, fuel &amp; GPS tracking analysis (Excel, Google Sheets)</li>
+          <li>Live compliance dashboards (Looker Studio)</li>
+          <li>Pivot Tables, PivotCharts &amp; KPI reporting</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Automation &amp; Apps</h2>
+        <ul>
+          <li>AppSheet internal tracking workflows</li>
+          <li>Make.com + Gemini API pipelines</li>
+          <li>Telegram alert &amp; reporting bots</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>IT &amp; Systems</h2>
+        <ul>
+          <li>MariaDB, MySQL &amp; Linux administration</li>
+          <li>ERPNext &amp; network troubleshooting</li>
+          <li>Python, SQL, HTML/CSS &amp; Git</li>
+        </ul>
+      </div>
+    </section>
 
     <footer>
-        <p>© 2026 Dawit Gizew • Built for Automation, Data & IT Solutions</p>
+      © 2026 Dawit Gizew Alemu — Built with GitHub Pages
     </footer>
-
-    <script>
-        function openTab(evt, tabName) {
-            const contents = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < contents.length; i++) {
-                contents[i].classList.remove("active");
-            }
-            const buttons = document.getElementsByClassName("tab-btn");
-            for (let i = 0; i < buttons.length; i++) {
-                buttons[i].classList.remove("active");
-            }
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.classList.add("active");
-        }
-    </script>
-
+  </div>
 </body>
 </html>
