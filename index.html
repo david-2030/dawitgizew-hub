@@ -25,11 +25,36 @@
     .container { max-width: 980px; margin: 0 auto; }
     header {
       background: var(--card);
-      padding: 2.5rem;
       border-radius: 18px;
       border: 1px solid var(--card-border);
+      overflow: hidden;
       margin-bottom: 1.5rem;
     }
+    .banner {
+      padding: 1.4rem 2.2rem;
+      background:
+        linear-gradient(115deg, rgba(15, 23, 42, 0.92), rgba(14, 116, 144, 0.72), rgba(16, 185, 129, 0.45)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 28px);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .banner-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+    }
+    .banner-stack {
+      font-size: 0.85rem;
+      color: #d1fae5;
+      font-weight: 600;
+    }
+    .header-body { padding: 2.2rem; }
     .hero-top {
       display: flex;
       align-items: center;
@@ -122,24 +147,30 @@
 <body>
   <div class="container">
     <header>
-      <div class="hero-top">
-        <img src="https://github.com/david-2030.png" alt="Dawit Gizew Alemu" class="avatar" />
-        <div>
-          <div class="pill">Available for Remote Roles &amp; Freelance Projects • EAT (UTC+3)</div>
-          <h1>Dawit Gizew Alemu</h1>
-          <div class="headline">Data Analyst • Operations &amp; Automation Specialist • Computer Science Graduate</div>
-        </div>
+      <div class="banner">
+        <div class="banner-tag">Data Analytics • Live Dashboards • Workflow Automation</div>
+        <div class="banner-stack">Excel • Looker Studio • AppSheet • Make • SQL</div>
       </div>
-      <p class="lead">
-        Young Ethiopian &amp; African technologist based in Addis Ababa, turning messy spreadsheets,
-        GPS/compliance tracking, and manual reporting into reliable dashboards, automated workflows,
-        and clear decisions for global and local teams.
-      </p>
-      <div class="links">
-        <a href="mailto:dawitgizaw137@gmail.com?subject=Remote%20Data%20%26%20Automation%20Inquiry">Hire / Collaborate</a>
-        <a class="secondary" href="https://github.com/david-2030" target="_blank" rel="noopener">GitHub</a>
-        <a class="secondary" href="https://www.linkedin.com/in/dawit-gizew-b97b72347" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="secondary" href="https://t.me/DawitGizew" target="_blank" rel="noopener">Telegram</a>
+      <div class="header-body">
+        <div class="hero-top">
+          <img src="https://github.com/david-2030.png" alt="Dawit Gizew Alemu" class="avatar" />
+          <div>
+            <div class="pill">Available for Remote Roles &amp; Freelance Projects • EAT (UTC+3)</div>
+            <h1>Dawit Gizew Alemu</h1>
+            <div class="headline">Data Analyst • Operations &amp; Automation Specialist • Computer Science Graduate</div>
+          </div>
+        </div>
+        <p class="lead">
+          Ethiopian &amp; African technology professional based in Addis Ababa, turning complex spreadsheets,
+          GPS/compliance tracking, and manual reporting into reliable dashboards, automated workflows,
+          and clear decisions for global and local teams.
+        </p>
+        <div class="links">
+          <a href="mailto:dawitgizaw137@gmail.com?subject=Remote%20Data%20%26%20Automation%20Inquiry">Hire / Collaborate</a>
+          <a class="secondary" href="https://github.com/david-2030" target="_blank" rel="noopener">GitHub</a>
+          <a class="secondary" href="https://www.linkedin.com/in/dawit-gizew-b97b72347" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="secondary" href="https://t.me/DawitGizew" target="_blank" rel="noopener">Telegram</a>
+        </div>
       </div>
     </header>
 
