@@ -1,121 +1,159 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dawit Gizew Alemu | Data Analyst & Automation</title>
+  <title>Dawit Gizew Alemu | Data Analyst &amp; Operations Automation</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.12), transparent 45%), var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      line-height: 1.65;
+      padding: 2rem 1rem 3rem;
     }
-    .container { max-width: 900px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; }
     header {
       background: var(--card);
       padding: 2.5rem;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
       margin-bottom: 1.5rem;
     }
-    .badge {
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      background: #1e293b;
+    }
+    .pill {
       display: inline-block;
-      color: var(--accent);
-      font-size: 0.9rem;
+      color: var(--accent-2);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 0.5rem;
     }
-    h1 { font-size: 2.1rem; margin-bottom: 0.5rem; }
-    p.sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.25rem; }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 0.3rem; }
+    .headline { color: var(--accent); font-size: 1.08rem; font-weight: 600; }
+    p.lead { color: var(--muted); font-size: 1.04rem; max-width: 760px; margin-bottom: 1.4rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
     .links a {
-      display: inline-block;
-      margin-right: 0.75rem;
-      margin-top: 0.25rem;
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
+      padding: 0.62rem 1.05rem;
+      border-radius: 10px;
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.95rem;
       background: var(--accent);
-      color: #0f172a;
+      color: #0b1120;
     }
     .links a.secondary {
       background: transparent;
       color: var(--text);
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid var(--card-border);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      margin: 1.8rem 0 0.9rem;
+      color: var(--text);
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1rem;
-      margin-bottom: 1.5rem;
     }
     .card {
       background: var(--card);
       padding: 1.5rem;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
     }
-    .card h2 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--accent); }
-    .card ul { padding-left: 1.1rem; color: var(--muted); }
-    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+    .card h2, .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.55rem;
+      color: var(--accent);
+    }
+    .card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 0.6rem; }
+    .card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.95rem; }
+    .card li { margin-bottom: 0.35rem; }
+    .cta-box {
+      margin-top: 1.8rem;
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(52,211,153,0.12));
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .cta-box p { color: var(--muted); max-width: 600px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2.2rem;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge">Addis Ababa, Ethiopia</div>
-      <h1>Dawit Gizew Alemu</h1>
-      <p class="sub">
-        Computer Science Graduate • IT Professional • Data Analyst &amp; Operations Automation Specialist
+      <div class="hero-top">
+        <img src="https://github.com/david-2030.png" alt="Dawit Gizew Alemu" class="avatar" />
+        <div>
+          <div class="pill">Available for Remote Roles &amp; Freelance Projects • EAT (UTC+3)</div>
+          <h1>Dawit Gizew Alemu</h1>
+          <div class="headline">Data Analyst • Operations &amp; Automation Specialist • Computer Science Graduate</div>
+        </div>
+      </div>
+      <p class="lead">
+        Young Ethiopian &amp; African technologist based in Addis Ababa, turning messy spreadsheets,
+        GPS/compliance tracking, and manual reporting into reliable dashboards, automated workflows,
+        and clear decisions for global and local teams.
       </p>
       <div class="links">
-        <a href="https://github.com/david-2030" target="_blank">GitHub</a>
-        <a class="secondary" href="https://www.linkedin.com/in/dawit-gizew-b97b72347" target="_blank">LinkedIn</a>
-        <a class="secondary" href="https://t.me/DawitGizew" target="_blank">Telegram</a>
-        <a class="secondary" href="mailto:dawitgizaw137@gmail.com">Email</a>
+        <a href="mailto:dawitgizaw137@gmail.com?subject=Remote%20Data%20%26%20Automation%20Inquiry">Hire / Collaborate</a>
+        <a class="secondary" href="https://github.com/david-2030" target="_blank" rel="noopener">GitHub</a>
+        <a class="secondary" href="https://www.linkedin.com/in/dawit-gizew-b97b72347" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="secondary" href="https://t.me/DawitGizew" target="_blank" rel="noopener">Telegram</a>
       </div>
     </header>
 
+    <h2 class="section-title">Featured Case Studies &amp; Systems</h2>
     <section class="grid">
       <div class="card">
-        <h2>Dashboards &amp; BI</h2>
+        <h3>Fleet &amp; Fuel Analytics</h3>
+        <p>Cleaned GPS, distance, speed, and refueling logs into structured Excel Tables, Pivot Tables, and executive KPI charts.</p>
         <ul>
-          <li>Fleet, fuel &amp; GPS tracking analysis (Excel, Google Sheets)</li>
-          <li>Live compliance dashboards (Looker Studio)</li>
-          <li>Pivot Tables, PivotCharts &amp; KPI reporting</li>
+          <li>Faster monthly variance checks</li>
+          <li>Clear corridor &amp; vehicle comparisons</li>
         </ul>
       </div>
       <div class="card">
-        <h2>Automation &amp; Apps</h2>
+        <h3>Compliance &amp; Alert Tracking</h3>
+        <p>Built live Looker Studio reporting and AppSheet workflows with threshold indicators for inspection and insurance renewals.</p>
         <ul>
-          <li>AppSheet internal tracking workflows</li>
-          <li>Make.com + Gemini API pipelines</li>
-          <li>Telegram alert &amp; reporting bots</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>IT &amp; Systems</h2>
-        <ul>
-          <li>MariaDB, MySQL &amp; Linux administration</li>
-          <li>ERPNext &amp; network troubleshooting</li>
-          <li>Python, SQL, HTML/CSS &amp; Git</li>
-        </ul>
-      </div>
-    </section>
-
-    <footer>
-      © 2026 Dawit Gizew Alemu — Built with GitHub Pages
-    </footer>
-  </div>
-</body>
-</html>
