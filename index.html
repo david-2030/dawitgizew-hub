@@ -123,6 +123,27 @@
     .card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 0.6rem; }
     .card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.95rem; }
     .card li { margin-bottom: 0.35rem; }
+    .proof-main {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 0.65rem;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #0f172a;
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .thumbs img {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #0f172a;
+    }
     .cta-box {
       margin-top: 1.8rem;
       background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(52,211,153,0.12));
@@ -169,7 +190,6 @@
           <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=davidgizew@gmail.com&amp;su=Remote%20Data%20%26%20Automation%20Inquiry" target="_blank" rel="noopener">Hire / Collaborate</a>
           <a class="secondary" href="https://github.com/david-2030" target="_blank" rel="noopener">GitHub</a>
           <a class="secondary" href="https://www.linkedin.com/in/dawit-gizew-b97b72347" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="secondary" href="https://t.me/DawitGizew" target="_blank" rel="noopener">Telegram</a>
         </div>
       </div>
     </header>
@@ -177,13 +197,13 @@
     <h2 class="section-title">Featured Case Studies &amp; Live Proof</h2>
     <section class="grid">
       <div class="card">
-        <img src="./assets/breakeven/Cover%20Letter.PNG" alt="Break-Even & Pricing Calculator Cover Sheet" style="width:100%; border-radius:10px; margin-bottom:0.65rem; border:1px solid rgba(148,163,184,0.2);" />
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.85rem;">
+        <img class="proof-main" src="./assets/breakeven/Cover%20Letter.PNG" alt="Break-Even & Pricing Calculator Cover Sheet" />
+        <div class="thumbs">
           <a href="./assets/breakeven/Inputs%20&amp;%20Outputs.PNG" target="_blank" rel="noopener">
-            <img src="./assets/breakeven/Inputs%20&amp;%20Outputs.PNG" alt="Break-Even Inputs & Outputs" style="width:100%; height:72px; object-fit:cover; border-radius:8px; border:1px solid rgba(148,163,184,0.2);" />
+            <img src="./assets/breakeven/Inputs%20&amp;%20Outputs.PNG" alt="Break-Even Inputs & Outputs" />
           </a>
           <a href="./assets/breakeven/Sensitivity%20Analysis.PNG" target="_blank" rel="noopener">
-            <img src="./assets/breakeven/Sensitivity%20Analysis.PNG" alt="Break-Even Sensitivity Analysis" style="width:100%; height:72px; object-fit:cover; border-radius:8px; border:1px solid rgba(148,163,184,0.2);" />
+            <img src="./assets/breakeven/Sensitivity%20Analysis.PNG" alt="Break-Even Sensitivity Analysis" />
           </a>
         </div>
         <h3>Financial Model &amp; Break-Even Calculator</h3>
@@ -195,12 +215,20 @@
       </div>
 
       <div class="card">
-        <img src="./assets/automation/telegram-post.png" alt="EthioAI_Tech Automated Telegram Post" style="width:100%; border-radius:10px; margin-bottom:0.8rem; border:1px solid rgba(148,163,184,0.2);" />
+        <img class="proof-main" src="./assets/automation/make-workflow.png" alt="Make.com Multi-Platform Gemini Automation Scenario" />
+        <div class="thumbs">
+          <a href="./assets/automation/content-sheet.png" target="_blank" rel="noopener">
+            <img src="./assets/automation/content-sheet.png" alt="Google Sheets Content Queue & Image URLs" />
+          </a>
+          <a href="./assets/automation/fb-published.png" target="_blank" rel="noopener">
+            <img src="./assets/automation/fb-published.png" alt="Facebook Page Post Published by Make" />
+          </a>
+        </div>
         <h3>Multi-Platform AI Automation Pipeline</h3>
-        <p>End-to-end publishing workflow connecting Make.com, Gemini API, and Google Sheets image URLs to Telegram, Facebook, and LinkedIn.</p>
+        <p>Scheduled Make.com workflow reading Google Sheets queues and Image URLs, generating structured posts via Gemini API, and routing to Telegram, Facebook, and LinkedIn.</p>
         <ul>
-          <li>Repeatable educational publishing across channels</li>
-          <li>Structured outputs with media attachments</li>
+          <li>Conditional router for media vs. text-only posts</li>
+          <li>Status write-back to Google Sheets after publishing</li>
         </ul>
       </div>
     </section>
@@ -208,3 +236,29 @@
     <h2 class="section-title">Core Capabilities &amp; Stack</h2>
     <section class="grid">
       <div class="card">
+        <h3>Data &amp; BI</h3>
+        <ul>
+          <li>Excel (Tables, Pivot Tables/Charts)</li>
+          <li>Google Sheets &amp; Looker Studio</li>
+          <li>SQL, descriptive stats &amp; KPI reporting</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Automation &amp; Apps</h3>
+        <ul>
+          <li>AppSheet internal tracking tools</li>
+          <li>Make.com + Gemini API workflows</li>
+          <li>Telegram, Facebook &amp; LinkedIn pipelines</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>IT &amp; Systems</h3>
+        <ul>
+          <li>MariaDB, MySQL &amp; Linux basics</li>
+          <li>ERPNext &amp; network troubleshooting</li>
+          <li>Python, HTML/CSS &amp; Git/GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <h2 class="section-title">Engineering Foundation (CS Background)</h2>
