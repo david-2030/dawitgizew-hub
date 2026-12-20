@@ -129,8 +129,9 @@
     .proof-item a { display: block; text-decoration: none; }
     .proof-main {
       width: 100%;
-      height: 195px;
-      object-fit: cover;
+      height: auto;
+      max-height: 260px;
+      object-fit: contain;
       border-radius: 10px;
       border: 1px solid rgba(148, 163, 184, 0.2);
       background: #0f172a;
@@ -205,4 +206,54 @@
           <div class="thumb-caption">📁 projects/breakeven.html • Cover Sheet &amp; KPI Summary</div>
         </div>
         <h3>Financial Model &amp; Break-Even Calculator</h3>
-        <p>Automated Excel pricing model
+        <p>Automated Excel pricing model with live KPI cards, Revenue vs. Total Cost chart, inputs, and sensitivity matrix.</p>
+        <div class="card-actions links">
+          <a href="./projects/breakeven.html">Open Case Study Folder →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="proof-item">
+          <a href="./projects/automation.html">
+            <img class="proof-main" src="./assets/automation/make-workflow.png" alt="Make.com Multi-Platform Gemini Automation Scenario" />
+          </a>
+          <div class="thumb-caption">📁 projects/automation.html • Sheets, Make, Gemini &amp; 3 Channels</div>
+        </div>
+        <h3>Multi-Platform AI Automation Pipeline</h3>
+        <p>Scheduled Make.com workflow reading Google Sheets queues and Image URLs, generating posts via Gemini API, and publishing to Telegram, Facebook, and LinkedIn.</p>
+        <div class="card-actions links">
+          <a href="./projects/automation.html">Open Case Study Folder →</a>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Core Capabilities &amp; Stack</h2>
+    <section class="grid">
+      <div class="card">
+        <h3>Data &amp; BI</h3>
+        <ul>
+          <li>Excel (Tables, Pivot Tables/Charts)</li>
+          <li>Google Sheets &amp; Looker Studio</li>
+          <li>SQL, descriptive stats &amp; KPI reporting</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Automation &amp; Apps</h3>
+        <ul>
+          <li>AppSheet internal tracking tools</li>
+          <li>Make.com + Gemini API workflows</li>
+          <li>Telegram, Facebook &amp; LinkedIn pipelines</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>IT &amp; Systems</h3>
+        <ul>
+          <li>MariaDB, MySQL &amp; Linux basics</li>
+          <li>ERPNext &amp; network troubleshooting</li>
+          <li>Python, HTML/CSS &amp; Git/GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <h2 class="section-title">Engineering Foundation (CS Background)</h2>
+    <section class="grid">
